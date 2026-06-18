@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart TOEFL Listening | Announcement</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <section id="menuView" class="menu-view">
+    <div class="menu-shell">
+      <header class="menu-header">
+        <span class="brand-mark">ANN</span>
+        <div>
+          <p>Smart TOEFL Listening</p>
+          <h1>스마트토플 리스닝</h1>
+        </div>
+      </header>
+      <div class="menu-summary">
+        <div>
+          <span>Progress</span>
+          <strong id="menuProgressText">0 / 31</strong>
+        </div>
+        <div class="progress-bar"><span id="menuProgressFill"></span></div>
+      </div>
+      <div id="menuGrid" class="menu-grid" aria-label="Announcement A2 menu"></div>
+    </div>
+  </section>
+
+  <section id="practiceView" class="app hidden">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark">ANN</span>
+        <div>
+          <h1>Announcement</h1>
+          <p>Smart TOEFL Listening</p>
+        </div>
+      </div>
+      <button id="menuBtn" class="wide-button">Menu</button>
+      <div class="progress-card">
+        <div class="progress-top">
+          <span>Progress</span>
+          <strong id="progressText">0 / 31</strong>
+        </div>
+        <div class="progress-bar"><span id="progressFill"></span></div>
+      </div>
+      <div id="questionList" class="question-list" aria-label="Question list"></div>
+    </aside>
+
+    <main class="stage">
+      <section class="player-panel">
+        <div class="unit-title">
+          <span id="unitBadge">Question 1</span>
+          <h2 id="unitTitle">Listen to the announcement first.</h2>
+          <p id="partStatus">Audio first, then each question gets 20 seconds.</p>
+        </div>
+        <audio id="audioPlayer" controls preload="metadata"></audio>
+        <div class="controls">
+          <button id="startBtn" class="primary">Listen</button>
+          <button id="replayBtn">Replay</button>
+          <button id="resetBtn">Reset</button>
+        </div>
+        <label class="speed-control">
+          <span>Speed</span>
+          <input id="speedRange" type="range" min="0.75" max="1.25" step="0.05" value="1">
+          <b id="speedLabel">1.00x</b>
+        </label>
+        <div class="speed-presets" aria-label="Speed presets">
+          <button data-speed="0.75">0.75x</button>
+          <button data-speed="1">1.00x</button>
+          <button data-speed="1.25">1.25x</button>
+        </div>
+      </section>
+
+      <section class="question-panel">
+        <div class="section-head">
+          <div class="question-title-row">
+            <h2 id="questionHeading">Question</h2>
+            <span id="inlineTimer" class="inline-timer">20s</span>
+          </div>
+          <span id="lockStatus" class="sr-only">Waiting</span>
+        </div>
+        <form id="questionForm" class="question-form"></form>
+        <div class="loop-panel" aria-label="Section repeat">
+          <div class="loop-head">
+            <div>
+              <h3>Section Repeat</h3>
+              <p id="loopStatus">Set A and B while listening.</p>
+            </div>
+            <label class="repeat-count">
+              <span>Repeat</span>
+              <input id="repeatCount" type="number" min="1" max="20" value="3">
+            </label>
+          </div>
+          <div class="loop-controls">
+            <button id="markStartBtn" type="button">Set A</button>
+            <button id="markEndBtn" type="button">Set B</button>
+            <button id="playLoopBtn" type="button" class="primary" disabled>Repeat</button>
+            <button id="clearLoopBtn" type="button" disabled>Clear</button>
+          </div>
+          <div id="loopList" class="loop-list" aria-label="Saved section repeat"></div>
+        </div>
+        <div class="shadowing-panel" aria-label="Shadowing recording">
+          <div>
+            <h3>Shadowing Recording</h3>
+            <p id="recordingScope" class="recording-scope">Current question</p>
+            <p id="recordingStatus">Record yourself after listening, then play it back.</p>
+          </div>
+          <div class="recording-controls">
+            <button id="recordBtn" type="button">Record</button>
+            <button id="stopRecordBtn" type="button" disabled>Stop</button>
+            <button id="playRecordBtn" type="button" disabled>Play</button>
+            <button id="downloadRecordBtn" type="button" disabled>Download</button>
+            <button id="deleteRecordBtn" type="button" disabled>Delete</button>
+          </div>
+          <audio id="recordingPlayer" controls class="recording-player"></audio>
+          <div id="recordingList" class="recording-list" aria-label="Saved shadowing recordings"></div>
+        </div>
+        <div class="nav-row">
+          <button id="prevBtn">Back</button>
+          <button id="checkBtn" class="primary">Check</button>
+          <button id="nextBtn">Next</button>
+        </div>
+      </section>
+
+      <aside class="result-panel">
+        <div class="score-box">
+          <span>Score</span>
+          <strong id="scoreText">0%</strong>
+          <p id="scoreDetail">No checked questions yet.</p>
+        </div>
+        <div class="answer-box">
+          <h2>Answer Check</h2>
+          <div id="answerReview">Check your answer to see the result.</div>
+        </div>
+        <div class="memo-box">
+          <h2>Memo</h2>
+          <textarea id="memo" placeholder="Write key words while listening."></textarea>
+        </div>
+      </aside>
+    </main>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/lamejs@1.2.1/lame.min.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
