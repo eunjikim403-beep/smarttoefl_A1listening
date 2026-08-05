@@ -458,7 +458,7 @@ const ANNOUNCEMENT_ITEMS = [
     "id": 13,
     "title": "Announcement 13",
     "section": "Announcement",
-    "audio": "audio/13.MP3",
+    "audio": "audio/13.wav",
     "questions": [
       [
         "What is the main topic of the announcement?",
@@ -488,7 +488,7 @@ const ANNOUNCEMENT_ITEMS = [
     "id": 14,
     "title": "Announcement 14",
     "section": "Announcement",
-    "audio": "audio/14.MP3",
+    "audio": "audio/14.wav",
     "questions": [
       [
         "What is the main topic of the announcement?",
@@ -518,7 +518,7 @@ const ANNOUNCEMENT_ITEMS = [
     "id": 15,
     "title": "Announcement 15",
     "section": "Announcement",
-    "audio": "audio/15.MP3",
+    "audio": "audio/15.wav",
     "questions": [
       [
         "What is the main topic of the announcement?",
@@ -548,7 +548,7 @@ const ANNOUNCEMENT_ITEMS = [
     "id": 16,
     "title": "Announcement 16",
     "section": "Announcement",
-    "audio": "audio/16.MP3",
+    "audio": "audio/16.wav",
     "questions": [
       [
         "What is the reason for the lounge closure described in the announcement?",
@@ -578,7 +578,7 @@ const ANNOUNCEMENT_ITEMS = [
     "id": 17,
     "title": "Announcement 17",
     "section": "Announcement",
-    "audio": "audio/17.MP3",
+    "audio": "audio/17.wav",
     "questions": [
       [
         "What is the reason for the change described in the announcement?",
